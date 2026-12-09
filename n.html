@@ -36,7 +36,7 @@ body.live .blob{animation-duration:6s}
   background:rgba(255,255,255,.87);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.92);border-radius:30px;padding:20px 20px 18px;
   box-shadow:0 24px 54px rgba(22,53,45,.15);
-  animation:cardIn .8s cubic-bezier(.18,.9,.26,1.06) both;position:relative;overflow:hidden;
+  position:relative;overflow:hidden;
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
 body.live .card{box-shadow:0 26px 60px rgba(22,53,45,.2),0 0 0 1px rgba(31,92,77,.1)}
@@ -51,16 +51,16 @@ body.live .card{box-shadow:0 26px 60px rgba(22,53,45,.2),0 0 0 1px rgba(31,92,77
   background:radial-gradient(circle at 32% 26%,#fff,#DCEFE6 60%,#BCDBCC 100%);
   box-shadow:inset 0 2px 6px rgba(255,255,255,.9),0 14px 26px rgba(31,92,77,.2);
   display:flex;align-items:center;justify-content:center;
-  animation:float 4.6s ease-in-out infinite;transition:transform .25s;
+  transition:transform .25s;
 }
-.ring{position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(31,92,77,.32);animation:spin 13s linear infinite}
-.orbit{position:absolute;inset:-4px;border-radius:50%;animation:spin 7s linear infinite}
+.ring{position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(31,92,77,.32)}
+.orbit{position:absolute;inset:-4px;border-radius:50%}
 .orbit::before{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1F5C4D;opacity:.45}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 body.live .disc{animation:float .7s ease-in-out infinite}
-body.live .ring{animation-duration:2s}
-body.live .orbit{animation-duration:1.8s}
+body.live .ring{animation:spin 2s linear infinite}
+body.live .orbit{animation:spin 1.8s linear infinite}
 .emoji.letter{font-family:"Georgia","Times New Roman",serif;font-weight:700;font-size:40px;color:#1F5C4D;letter-spacing:.02em}
 .emoji{font-size:42px;line-height:1;filter:drop-shadow(0 5px 9px rgba(31,92,77,.2));transition:transform .3s}
 body.live .emoji{animation:bob .5s ease-in-out infinite alternate}
@@ -68,7 +68,7 @@ body.live .emoji{animation:bob .5s ease-in-out infinite alternate}
 
 .wordbox{flex:1;min-width:0}
 .word{font-size:37px;font-weight:800;letter-spacing:-.4px;line-height:1.12;word-break:break-word}
-.word span{display:inline-block;opacity:0;transform:translateY(22px) rotate(-10deg) scale(.85);animation:letterIn .6s cubic-bezier(.2,1.7,.45,1) forwards;transition:color .18s,transform .18s,text-shadow .18s}
+.word span{display:inline-block;opacity:1;transition:color .18s,transform .18s,text-shadow .18s}
 @keyframes letterIn{to{opacity:1;transform:none}}
 .word span.lit{color:#12A06B;transform:translateY(-4px) scale(1.14);text-shadow:0 4px 14px rgba(18,160,107,.28)}
 .pho{font-size:13.5px;color:#7C8E87;margin-top:5px;font-family:"SF Mono",ui-monospace,Menlo,monospace}
@@ -77,7 +77,6 @@ body.live .emoji{animation:bob .5s ease-in-out infinite alternate}
 .example{
   margin-top:16px;padding:13px 15px 14px;border-radius:19px;
   background:linear-gradient(160deg,#F4F8F6,#EAF1ED);position:relative;overflow:hidden;
-  animation:fadeUp .7s .3s both;
 }
 .example::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#1F5C4D;opacity:.35}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -93,11 +92,11 @@ body.live .emoji{animation:bob .5s ease-in-out infinite alternate}
   height:56px;border:1px solid #CFE4DA;border-radius:19px;
   background:linear-gradient(180deg,#F2FAF6,#E4F1EA);color:#123F33;
   font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;
-  transition:transform .14s,background .2s;animation:fadeUp .7s .45s both;
+  transition:transform .14s,background .2s;
   position:relative;overflow:hidden;
 }
 .btn:active{transform:scale(.95)}
-.btn.ghost{background:#FFFFFF;border-color:#E3EDE8;color:#2E4A42;animation-delay:.53s}
+.btn.ghost{background:#FFFFFF;border-color:#E3EDE8;color:#2E4A42}
 .btn.playing{background:linear-gradient(180deg,#1F6B55,#154B3B);color:#fff;border-color:#154B3B}
 .btn .txt{white-space:nowrap}
 .eq{display:none;align-items:flex-end;gap:2.5px;height:16px}
@@ -111,7 +110,7 @@ body.live .emoji{animation:bob .5s ease-in-out infinite alternate}
 
 .hint{margin-top:11px;text-align:center;font-size:11.5px;color:#8A9A93;min-height:15px}
 #quizwrap{display:none}
-.qcard{animation:cardIn .7s cubic-bezier(.18,.9,.26,1.06) both}
+.qcard{}
 .qstep{font-size:11px;letter-spacing:.14em;color:#2E4A42;background:#E6F0EC;border-radius:20px;padding:4px 10px}
 .qzh{font-size:30px;font-weight:800;line-height:1.35;color:#16352D;margin:16px 0 6px;letter-spacing:.2px}
 .qen{font-size:40px;font-weight:800;letter-spacing:-.5px;color:#16352D;margin:16px 0 4px;word-break:break-word}
@@ -190,9 +189,7 @@ body.live .card{box-shadow:0 20px 46px rgba(180,140,110,.2)}
 .btn, .btn.ghost{
   height:58px;border-radius:22px;font-size:15px;font-weight:700;
   background:linear-gradient(180deg,#FFFDF9,#FAF4EA);border:1px solid #EFE0D1;color:#7A6555;
-  animation-delay:.45s;
 }
-.btn.ghost{animation-delay:.45s}
 .btn:active, .btn.ghost:active{background:linear-gradient(180deg,#FDF1E7,#F7E3D5);border-color:#EBD2C0}
 .btn.playing{background:linear-gradient(180deg,#D9987F,#C4806A);border-color:#C4806A;color:#fff}
 .hint{color:#A99584}
@@ -297,7 +294,6 @@ var letters = [];
 item.w.split("").forEach(function(ch, i){
   var s = document.createElement("span");
   s.textContent = ch;
-  s.style.animationDelay = (0.085 * i) + "s";
   wEl.appendChild(s); letters.push(s);
 });
 var eEl = document.getElementById("emoji");
@@ -339,6 +335,17 @@ document.addEventListener("touchend", unlockAudio, {passive:true});
 document.addEventListener("click", unlockAudio, {passive:true});
 
 var kTimer = null;
+function startSync(seq, dur){
+  var total = (dur && isFinite(dur) && dur > 0) ? dur * 1000 * 0.92 : seq.length * 380;
+  var step = Math.max(90, total / Math.max(1, seq.length));
+  var ti = 0;
+  kTimer = setInterval(function(){
+    if(ti >= seq.length) return;
+    seq.forEach(function(el, idx){ el.classList.toggle("lit", idx === ti); });
+    ti++;
+  }, step);
+}
+
 function clearLit(){
   if(kTimer){ clearInterval(kTimer); kTimer = null; }
   document.body.classList.remove("live");
@@ -362,12 +369,13 @@ function pickVoice(){
 }
 
 var curAudio = null;
-function wordAudioUrl(t){ return "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(t) + "&type=2"; }
+function gtts(t){ return "https://translate.google.com/translate_tts?ie=UTF-8&q=" + encodeURIComponent(t) + "&tl=en&client=gtx"; }
+function wordAudioUrl(t){ return gtts(t); }
 function sentAudioUrls(t){
   var q = encodeURIComponent(t);
   return [
+    gtts(t),
     "https://translate.googleapis.com/translate_tts?ie=UTF-8&q=" + q + "&tl=en&client=gtx",
-    "https://translate.google.com/translate_tts?ie=UTF-8&q=" + q + "&tl=en&client=gtx",
     "https://fanyi.baidu.com/gettts?lan=en&text=" + q + "&spd=3&source=web"
   ];
 }
@@ -377,7 +385,7 @@ function playAudio(url, rate, onStart, onFail){
     if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
     var a = new Audio();
     a.playsInline = true; a.preload = "auto"; a.src = url;
-    a.onplaying = function(){ try{ a.playbackRate = rate; }catch(e){} if(onStart) onStart(); };
+    a.onplaying = function(){ try{ a.playbackRate = rate; }catch(e){} if(onStart) onStart(a.duration / (rate || 1)); };
     a.onended = function(){ clearLit(); };
     a.onerror = function(){ if(onFail) onFail(); };
     curAudio = a;
@@ -392,22 +400,16 @@ function speakSynth(text, isSentence, btn){
   try{ synth.cancel(); }catch(e){}
   clearLit();
   var u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US"; u.rate = isSentence ? 0.8 : 0.74; u.pitch = 1;
+  u.lang = "en-US"; u.rate = isSentence ? 0.84 : 0.88; u.pitch = 1;
   var v = pickVoice(); if(v) u.voice = v;
 
+  var seq = isSentence ? tokens : letters;
   u.onstart = function(){
     document.body.classList.add("live");
     btn.classList.add("playing");
     hint.textContent = "";
+    startSync(seq, isSentence ? seq.length * 0.34 : text.length * 0.14);
   };
-  var seq = isSentence ? tokens : letters;
-  var step = isSentence ? 260 : 115;
-  var ti = 0;
-  kTimer = setInterval(function(){
-    if(ti >= seq.length) return;
-    seq.forEach(function(el, idx){ el.classList.toggle("lit", idx === ti); });
-    ti++;
-  }, step);
   u.onend = function(){ clearLit(); };
   u.onerror = function(){ clearLit(); };
   synth.speak(u);
@@ -417,20 +419,14 @@ function speak(text, isSentence, btn){
   unlockAudio();
   clearLit();
   var seq = isSentence ? tokens : letters;
-  var step = isSentence ? 300 : 140;
   var urls = isSentence ? sentAudioUrls(text) : [wordAudioUrl(text)];
   var rate = isSentence ? 0.84 : 0.88;
   var i = 0;
-  function start(){
+  function start(dur){
     document.body.classList.add("live");
     btn.classList.add("playing");
     hint.textContent = "";
-    var ti = 0;
-    kTimer = setInterval(function(){
-      if(ti >= seq.length) return;
-      seq.forEach(function(el, idx){ el.classList.toggle("lit", idx === ti); });
-      ti++;
-    }, step);
+    startSync(seq, dur);
   }
   function next(){
     if(i >= urls.length){ speakSynth(text, isSentence, btn); return; }
